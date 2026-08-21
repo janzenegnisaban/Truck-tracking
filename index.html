@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e7e9f0" />
+  <meta name="description" content="FleetTrack shows your trucks live on one map. Drivers share GPS from a phone page — no hardware box, no app store." />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <title>FleetTrack — See every truck from the office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="logo" href="/"><span class="logo-mark"></span>FleetTrack</a>
+    <div class="site-nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a class="btn btn-ghost" href="/login.html">Office login</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <h1>Every truck.<br />One clear map.</h1>
+      <p class="lead">Watch your fleet live from the office. Drivers share GPS from a phone page — no hardware box, no app store.</p>
+      <div class="hero-actions">
+        <a class="btn btn-blue" href="/login.html">Open office dashboard</a>
+        <a class="btn btn-ghost" href="/login.html">Try the demo</a>
+      </div>
+    </div>
+    <div class="hero-panel reveal reveal-delay">
+      <img src="/img/truck-04.jpg" alt="Pacific Haulage truck on the road" />
+      <div class="hero-row"><span><span class="dot moving"></span>Unit 04 · Maria Santos</span><span>Moving · 48 km/h</span></div>
+      <div class="hero-row"><span><span class="dot idle"></span>Unit 11 · Rico Delgado</span><span>Idle at yard</span></div>
+      <div class="hero-row"><span><span class="dot offline"></span>Unit 18 · Jun Reyes</span><span>Offline 15m</span></div>
+      <div class="hero-row"><span><span class="dot moving"></span>Unit 22 · Liza Navarro</span><span>Moving · 38 km/h</span></div>
+    </div>
+  </section>
+
+  <section class="landing-points" id="features" aria-label="Product highlights">
+    <article class="reveal">
+      <img src="/img/feature-map.jpg" alt="Live fleet map in the office" />
+      <h3>Live map</h3>
+      <p>See only your company’s trucks. Moving, idle, and offline pins update while the office keeps the dashboard open.</p>
+    </article>
+    <article class="reveal reveal-delay">
+      <img src="/img/feature-driver.jpg" alt="Driver sharing location from the cab" />
+      <h3>Driver phone link</h3>
+      <p>Each driver gets a private page. They tap Start Tracking and leave it on screen. That is how v1 GPS works.</p>
+    </article>
+    <article class="reveal reveal-delay-2">
+      <img src="/img/feature-office.jpg" alt="Office dashboard on a laptop" />
+      <h3>Office dashboard</h3>
+      <p>Counts, alerts when a truck stops reporting, and a fleet list you can edit without touching code.</p>
+    </article>
+  </section>
+
+  <section class="landing-band" id="how">
+    <div class="landing-inner reveal">
+      <p class="landing-kicker">How it works</p>
+      <h2>Three steps from yard to live map</h2>
+      <p class="landing-lead">Built for small logistics teams. No black boxes under the dash — just the browser your drivers already have.</p>
+      <ol class="how-steps">
+        <li>
+          <span class="how-num">1</span>
+          <div>
+            <h3>Add trucks and drivers</h3>
+            <p>Create your fleet in the office dashboard. Assign each driver to a unit and plate.</p>
+          </div>
+        </li>
+        <li>
+          <span class="how-num">2</span>
+          <div>
+            <h3>Share the phone link</h3>
+            <p>Copy the private tracking URL or show the QR. Drivers open it once and leave the page on screen.</p>
+          </div>
+        </li>
+        <li>
+          <span class="how-num">3</span>
+          <div>
+            <h3>Watch the live map</h3>
+            <p>Positions stream to the office. Status flips between moving, idle, and offline automatically.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="landing-split">
+    <div class="landing-split-media reveal">
+      <img src="/img/login.jpg" alt="Highway traffic at dusk with freight trucks" />
+    </div>
+    <div class="landing-split-copy reveal reveal-delay">
+      <p class="landing-kicker">For the office</p>
+      <h2>Know where the fleet is without calling every cab</h2>
+      <p>Open the dashboard on a laptop. See who is online, who stopped reporting, and jump to a truck’s trail when something looks off.</p>
+      <ul class="landing-checklist">
+        <li>Company-only map — never another fleet’s pins</li>
+        <li>Recent alerts for GPS denied and offline trucks</li>
+        <li>Edit trucks, plates, and assignments in place</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="landing-split landing-split-flip">
+    <div class="landing-split-media reveal">
+      <img src="/img/truck-11.jpg" alt="Truck parked at a warehouse loading bay" />
+    </div>
+    <div class="landing-split-copy reveal reveal-delay">
+      <p class="landing-kicker">For drivers</p>
+      <h2>One link. Start tracking. Keep driving.</h2>
+      <p>No app store install. The driver page is phone-sized, asks for location, and can keep the screen awake while they work the route.</p>
+      <ul class="landing-checklist">
+        <li>Private token link per driver</li>
+        <li>Clear reminder to leave the page open</li>
+        <li>Stop tracking when the shift ends</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="landing-band landing-band-soft">
+    <div class="landing-inner reveal">
+      <p class="landing-kicker">What you get</p>
+      <h2>Everything a small fleet needs to start</h2>
+      <div class="capability-grid">
+        <div>
+          <h3>Live status</h3>
+          <p>Moving, idle, and offline badges update from the last GPS point and speed.</p>
+        </div>
+        <div>
+          <h3>Alerts feed</h3>
+          <p>Know when a truck goes quiet, GPS is denied, or a driver stops sharing.</p>
+        </div>
+        <div>
+          <h3>QR handoff</h3>
+          <p>Print or show a QR so a driver can open their link without typing a long URL.</p>
+        </div>
+        <div>
+          <h3>Company settings</h3>
+          <p>Rename the company and owner profile without redeploying anything.</p>
+        </div>
+        <div>
+          <h3>Position trail</h3>
+          <p>Open a truck detail page to review the recent path on the map.</p>
+        </div>
+        <div>
+          <h3>Demo ready</h3>
+          <p>Seeded Pacific Haulage data so you can click around before adding your own fleet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-cta reveal">
+    <div class="landing-cta-inner">
+      <h2>Try the Pacific Haulage demo</h2>
+      <p>Sign in as the office owner, open the map, then send a driver link from the Drivers page.</p>
+      <div class="hero-actions">
+        <a class="btn btn-blue" href="/login.html">Open office login</a>
+        <a class="btn btn-line" href="#how">See how it works</a>
+      </div>
+      <p class="landing-demo-hint">Demo · owner@pacifichaulage.com · demo123</p>
+    </div>
+  </section>
+
+  <footer class="site-foot site-foot-rich">
+    <div class="site-foot-brand">
+      <a class="logo" href="/"><span class="logo-mark"></span>FleetTrack</a>
+      <p>Live fleet tracking for small logistics companies. Tracking needs the driver page to stay open.</p>
+    </div>
+    <div class="site-foot-cols">
+      <div>
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="/login.html">Office login</a>
+      </div>
+      <div>
+        <h4>Demo</h4>
+        <p>owner@pacifichaulage.com</p>
+        <p>Password: demo123</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nodes = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        nodes.forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+      nodes.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

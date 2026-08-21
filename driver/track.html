@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#e7e9f0" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <title>Driver tracking · FleetTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="driver">
+  <div class="driver-wrap">
+    <div class="logo"><span class="logo-mark"></span>FleetTrack</div>
+    <div class="warn">
+      <strong>Leave this page open</strong>
+      Tracking stops if you lock the phone, switch apps, or close this tab. A website cannot send GPS in the background. Android Chrome works better than iPhone Safari.
+    </div>
+    <div id="paused" class="paused hidden">This page is not on screen. Location updates may pause until you come back.</div>
+    <div class="driver-card" id="session-card">
+      <img class="cover" id="truck-photo" src="/img/truck-04.jpg" alt="" />
+      <p id="company-line">Loading…</p>
+      <h2 id="truck-line">—</h2>
+      <p id="driver-line">—</p>
+      <div class="status-big" id="run-status">Stopped</div>
+      <p id="last-sent">No points sent yet.</p>
+    </div>
+    <label class="toggle-row">
+      <span>Keep screen on while tracking</span>
+      <input id="wake-lock" type="checkbox" checked />
+    </label>
+    <button class="btn btn-blue btn-xl" type="button" id="toggle-btn">Start tracking</button>
+    <p id="driver-error" class="form-error"></p>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/photos.js"></script>
+  <script src="/js/driver.js"></script>
+</body>
+</html>

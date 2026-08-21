@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e7e9f0" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <title>Drivers · FleetTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="app" data-title="Drivers">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="toolbar">
+        <p>Give each driver a phone link. They must leave that page open while driving.</p>
+        <button class="btn btn-dark" type="button" id="add-driver">Add driver</button>
+      </div>
+      <div class="media-grid" id="driver-rows"></div>
+    </main>
+  </div>
+  <div class="modal-back" id="driver-modal">
+    <div class="modal">
+      <h3 id="driver-modal-title">Add driver</h3>
+      <input type="hidden" id="driver-id" />
+      <label for="driver-name">Name</label>
+      <input id="driver-name" placeholder="Full name" />
+      <label for="driver-phone">Phone</label>
+      <input id="driver-phone" placeholder="+63 …" />
+      <label for="driver-truck">Assigned truck</label>
+      <select id="driver-truck"></select>
+      <p class="form-error" id="driver-error"></p>
+      <div class="modal-actions">
+        <button class="btn btn-line" type="button" id="driver-cancel">Cancel</button>
+        <button class="btn btn-dark" type="button" id="driver-save">Save</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-back" id="link-modal">
+    <div class="modal">
+      <h3>Driver tracking link</h3>
+      <p id="link-driver-name"></p>
+      <p>Open this on the driver’s phone and leave it on screen.</p>
+      <input id="link-url" readonly />
+      <p style="margin:14px 0 8px"><img class="qr" id="link-qr" alt="QR code for tracking link" /></p>
+      <div class="modal-actions">
+        <button class="btn btn-line" type="button" id="link-close">Close</button>
+        <button class="btn btn-dark" type="button" id="link-copy">Copy link</button>
+      </div>
+    </div>
+  </div>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/photos.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/drivers.js"></script>
+</body>
+</html>

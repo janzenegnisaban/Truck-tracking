@@ -1,0 +1,27 @@
+{
+  "name": "fleettrack",
+  "version": "1.0.0",
+  "description": "Real-time fleet tracking web app — office dashboard + driver GPS page",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "test": "npm run seed && playwright test",
+    "test:e2e": "npm run seed && playwright test",
+    "optimize:images": "node scripts/optimize-images.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.6.0",
+    "express": "^4.19.2",
+    "nanoid": "^3.3.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "sharp": "^0.35.3"
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e7e9f0" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <title>Trucks · FleetTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="app" data-title="Trucks">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="toolbar">
+        <p>Add trucks and copy each driver’s tracking link.</p>
+        <button class="btn btn-dark" type="button" id="add-truck">Add truck</button>
+      </div>
+      <div class="media-grid" id="truck-rows"></div>
+    </main>
+  </div>
+  <div class="modal-back" id="truck-modal">
+    <div class="modal">
+      <h3 id="truck-modal-title">Add truck</h3>
+      <input type="hidden" id="truck-id" />
+      <label for="truck-name">Name</label>
+      <input id="truck-name" placeholder="Unit 30" />
+      <label for="truck-plate">Plate</label>
+      <input id="truck-plate" placeholder="NCR-0000" />
+      <label for="truck-driver">Driver</label>
+      <select id="truck-driver"></select>
+      <p class="form-error" id="truck-error"></p>
+      <div class="modal-actions">
+        <button class="btn btn-line" type="button" id="truck-cancel">Cancel</button>
+        <button class="btn btn-dark" type="button" id="truck-save">Save</button>
+      </div>
+    </div>
+  </div>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/photos.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/trucks.js"></script>
+</body>
+</html>

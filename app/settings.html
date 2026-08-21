@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e7e9f0" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <title>Settings · FleetTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="app" data-title="Settings">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="card" style="max-width:520px">
+        <h2>Company</h2>
+        <label for="company-name">Company name</label>
+        <input id="company-name" />
+        <label for="owner-name">Owner name</label>
+        <input id="owner-name" />
+        <p class="form-error" id="settings-msg"></p>
+        <button class="btn btn-dark" type="button" id="save-settings">Save</button>
+      </div>
+    </main>
+  </div>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/shell.js"></script>
+  <script>
+    initShell("settings").then(async function (ok) {
+      if (!ok) return;
+      const me = await api("/api/me");
+      document.getElementById("company-name").value = me.company.name;
+      document.getElementById("owner-name").value = me.user.name;
+      document.getElementById("save-settings").addEventListener("click", async function () {
+        const msg = document.getElementById("settings-msg");
+        msg.textContent = "";
+        try {
+          const data = await api("/api/settings", {
+            method: "PATCH",
+            body: JSON.stringify({
+              name: document.getElementById("company-name").value,
+              ownerName: document.getElementById("owner-name").value,
+            }),
+          });
+          localStorage.setItem("fleettrack_user", JSON.stringify(data.user));
+          localStorage.setItem("fleettrack_company", JSON.stringify(data.company));
+          msg.style.color = "var(--green)";
+          msg.textContent = "Saved.";
+          initShell("settings");
+        } catch (ex) {
+          msg.style.color = "var(--red)";
+          msg.textContent = ex.message;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

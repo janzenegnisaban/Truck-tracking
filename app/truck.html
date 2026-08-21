@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e7e9f0" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <title>Truck · FleetTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="app" data-title="Truck">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <p style="margin-top:0"><a href="/app/trucks.html">All trucks</a></p>
+      <div class="detail-hero">
+        <img id="d-photo" src="/img/truck-04.jpg" alt="" />
+        <div class="overlay">
+          <div>
+            <h2 id="d-name" style="margin:0;font-size:32px;letter-spacing:-0.04em">—</h2>
+            <p id="d-plate" style="margin:4px 0 0;opacity:.9">—</p>
+          </div>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <div class="trail-map" id="truck-map"></div>
+        <div class="stat-list">
+          <div class="stat"><span>Driver</span><strong id="d-driver">—</strong></div>
+          <div class="stat"><span>Status</span><strong id="d-status">—</strong></div>
+          <div class="stat"><span>Speed</span><strong id="d-speed">—</strong></div>
+          <div class="stat"><span>Last update</span><strong id="d-seen">—</strong></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/photos.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/truck-detail.js"></script>
+</body>
+</html>

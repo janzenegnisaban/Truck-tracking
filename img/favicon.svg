@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="FleetTrack">
+  <defs>
+    <linearGradient id="fleetMark" x1="16" y1="0" x2="16" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5eb0ff"/>
+      <stop offset="1" stop-color="#007aff"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="10" fill="url(#fleetMark)"/>
+  <path d="M16 8.5 L24.5 24.5 H7.5 Z" fill="#ffffff" fill-opacity="0.95"/>
+</svg>

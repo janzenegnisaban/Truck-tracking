@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e7e9f0" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <title>Alerts · FleetTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="app" data-title="Alerts">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <p style="margin-top:0;color:var(--muted)">Offline trucks, GPS denied, and drivers who are not tracking.</p>
+      <div class="card">
+        <ul class="alert-list" id="alert-list"></ul>
+      </div>
+    </main>
+  </div>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/shell.js"></script>
+  <script>
+    async function loadAlerts() {
+      const data = await api("/api/alerts");
+      const list = document.getElementById("alert-list");
+      if (!data.alerts.length) {
+        list.innerHTML = "<li>No alerts right now.</li>";
+        return;
+      }
+      list.innerHTML = data.alerts
+        .map(function (a) {
+          const href = a.truckId ? "/app/truck.html?id=" + encodeURIComponent(a.truckId) : "#";
+          return (
+            "<li><strong>" +
+            escapeHtml(a.title) +
+            "</strong><small>" +
+            escapeHtml(a.detail) +
+            " · " +
+            timeAgo(a.at) +
+            (a.truckId ? ' · <a href="' + href + '">View truck</a>' : "") +
+            "</small></li>"
+          );
+        })
+        .join("");
+    }
+    initShell("alerts").then(function (ok) {
+      if (!ok) return;
+      loadAlerts();
+      setInterval(loadAlerts, 8000);
+    });
+  </script>
+</body>
+</html>

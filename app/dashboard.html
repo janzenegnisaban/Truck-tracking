@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e7e9f0" />
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+  <title>Dashboard · FleetTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="app" data-title="Dashboard">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="welcome-banner">
+        <img src="/img/hero.jpg" alt="Fleet on the highway" />
+        <div class="banner-copy">
+          <h2>Good morning</h2>
+          <p>Your trucks, live on one map.</p>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span>Online</span><strong id="kpi-online">—</strong></div>
+        <div class="kpi moving"><span>Moving</span><strong id="kpi-moving">—</strong></div>
+        <div class="kpi idle"><span>Idle</span><strong id="kpi-idle">—</strong></div>
+        <div class="kpi offline"><span>Offline</span><strong id="kpi-offline">—</strong></div>
+      </div>
+      <div class="grid-2">
+        <section class="card">
+          <h2>Fleet snapshot</h2>
+          <div class="map-embed">
+            <div id="dash-map"></div>
+            <div class="map-legend" aria-label="Map status legend">
+              <span><i class="lg-moving"></i> Moving</span>
+              <span><i class="lg-idle"></i> Idle</span>
+              <span><i class="lg-offline"></i> Offline</span>
+            </div>
+          </div>
+        </section>
+        <section class="card">
+          <h2>Recent alerts</h2>
+          <ul class="alert-list" id="dash-alerts"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/photos.js"></script>
+  <script src="/js/shell.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
